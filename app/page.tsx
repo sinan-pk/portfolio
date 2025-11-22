@@ -1,65 +1,259 @@
-import Image from "next/image";
+import React from 'react';
+import { Github, Linkedin, Mail, Instagram, Server, Database, Cpu, Code, Globe, Layers } from 'lucide-react';
 
-export default function Home() {
+const Portfolio = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500 selection:text-white">
+      
+      {/* --- NAVIGATION --- */}
+      <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-cyan-400 tracking-tighter">Sinan<span className="text-white">.</span></h1>
+          <ul className="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+            <li className="hover:text-cyan-400 cursor-pointer transition">About</li>
+            <li className="hover:text-cyan-400 cursor-pointer transition">Skills</li>
+            <li className="hover:text-cyan-400 cursor-pointer transition">Projects</li>
+            <li className="hover:text-cyan-400 cursor-pointer transition">Experience</li>
+            <li className="hover:text-cyan-400 cursor-pointer transition">Contact</li>
+          </ul>
+        </div>
+      </nav>
+
+      {/* --- HERO SECTION --- */}
+      <section className="relative h-screen flex flex-col justify-center items-center text-center px-6 pt-16">
+        {/* Background Glow */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl opacity-30 animate-pulse delay-1000"></div>
+
+        <div className="z-10 relative">
+          <div className="w-32 h-32 mx-auto mb-8 rounded-full border-2 border-slate-700 overflow-hidden shadow-2xl shadow-cyan-900/50">
+            {/* Placeholder for Sinan's Photo */}
+            <img src="/api/placeholder/150/150" alt="Muhammed Sinan" className="w-full h-full object-cover" />
+          </div>
+          
+          <h2 className="text-cyan-400 font-mono text-sm mb-4 tracking-widest uppercase">Full Stack Dev & IoT Student</h2>
+          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
+            Muhammed <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500">Sinan</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-xl mx-auto text-slate-400 text-lg mb-10 leading-relaxed">
+            Building modern digital experiences and exploring next-gen IoT systems. 
+            Turning code into scalable products and embedded solutions.
           </p>
+          
+          <div className="flex gap-4 justify-center">
+            <button className="px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white rounded-full font-semibold transition shadow-lg shadow-cyan-500/25">
+              View Work
+            </button>
+            <button className="px-8 py-3 border border-slate-700 hover:border-slate-500 text-slate-300 rounded-full font-semibold transition">
+              Contact Me
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </section>
+
+      {/* --- ABOUT SECTION --- */}
+      <section className="py-20 px-6 bg-slate-900/50">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-3xl font-bold text-white mb-8 flex items-center gap-3">
+            <span className="w-10 h-1 bg-cyan-500 rounded-full"></span> About Me
+          </h3>
+          <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl">
+            <p className="text-slate-300 leading-loose text-lg">
+              I'm <span className="text-cyan-400 font-semibold">Sinan</span>, a full stack developer currently studying the <span className="text-white">Internet of Things (IoT)</span> at <span className="text-white">Steyp (Talrop)</span>. 
+              I have completed certifications in UI Engineering, Backend Development, DevOps, Web Applications, and Mobile App Development. 
+              I work on scalable digital products, IoT prototypes, and real-world embedded systems. Passionate about learning, building, and solving real problems through tech.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* --- SKILLS SECTION --- */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-3xl font-bold text-white mb-12 text-center">Technical Arsenal</h3>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Frontend */}
+            <SkillCard 
+              icon={<Code className="text-cyan-400" />} 
+              title="Frontend" 
+              skills={["HTML", "CSS", "JavaScript", "jQuery", "React.js", "Tailwind"]} 
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {/* Backend */}
+            <SkillCard 
+              icon={<Server className="text-violet-400" />} 
+              title="Backend" 
+              skills={["Python", "Django", "REST APIs", "Node.js basics"]} 
+            />
+            {/* IoT */}
+            <SkillCard 
+              icon={<Cpu className="text-yellow-400" />} 
+              title="IoT & Embedded" 
+              skills={["ESP32", "Arduino", "BLE / Wi-Fi", "OTA Updates", "C++"]} 
+            />
+            {/* Database */}
+            <SkillCard 
+              icon={<Database className="text-green-400" />} 
+              title="Databases" 
+              skills={["SQL", "Supabase", "Prisma ORM"]} 
+            />
+            {/* Tools */}
+            <SkillCard 
+              icon={<Layers className="text-pink-400" />} 
+              title="Tools & DevOps" 
+              skills={["Git & GitHub", "Postman", "VS Code", "DevOps Basics"]} 
+            />
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* --- PROJECTS SECTION --- */}
+      <section className="py-20 px-6 bg-slate-900/30">
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-3xl font-bold text-white mb-12">Featured Projects</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <ProjectCard 
+              title="Ward Management System"
+              desc="A comprehensive management tool built for local governance efficiency."
+              tags={["Next.js", "Supabase", "Tailwind"]}
+              color="border-cyan-500/50"
+            />
+
+            <ProjectCard 
+              title="Grow With SANA"
+              desc="An educational platform focused on scaling digital learning experiences."
+              tags={["React", "Django", "PostgreSQL"]}
+              color="border-violet-500/50"
+            />
+
+            <ProjectCard 
+              title="IoT Sensor Prototypes"
+              desc="Real-time environmental monitoring using ESP32 and DHT11 sensors."
+              tags={["C++", "ESP32", "IoT", "Hardware"]}
+              color="border-yellow-500/50"
+            />
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- TIMELINE (Education & Experience) --- */}
+      <section className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-3xl font-bold text-white mb-12 text-center">Journey</h3>
+          
+          <div className="space-y-12 border-l-2 border-slate-800 pl-8 ml-4 md:ml-0">
+            
+            {/* Experience */}
+            <TimelineItem 
+              role="Full Stack Developer"
+              place="T4MK"
+              date="Present"
+              desc="Building scalable web solutions and collaborating on full-lifecycle development."
+            />
+
+            {/* Education */}
+            <TimelineItem 
+              role="IoT Program & Tech Stack"
+              place="Steyp (Talrop)"
+              date="Ongoing"
+              desc="Specializing in Internet of Things. Completed certifications in UI Engineering, Backend, and Mobile Apps."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* --- CONTACT SECTION --- */}
+      <section className="py-24 px-6 bg-gradient-to-b from-slate-950 to-slate-900">
+        <div className="max-w-2xl mx-auto text-center">
+          <h3 className="text-4xl font-bold text-white mb-6">Let's Build Something Future-Ready.</h3>
+          <p className="text-slate-400 mb-10">
+            Whether it's a web platform or an embedded system, I'm ready to collaborate.
+          </p>
+          
+          <div className="flex justify-center gap-6 mb-12">
+            <SocialButton icon={<Mail />} link="mailto:sinannnpk@gmail.com" label="sinannnpk@gmail.com"/>
+            <SocialButton icon={<Instagram />} link="https://instagram.com/muhdsinan___" label="@muhdsinan___" />
+            <SocialButton icon={<Github />} link="https://github.com/sinan-pk"  label="sinan-pk"/>
+            <SocialButton icon={<Linkedin />} link="https://www.linkedin.com/in/muhammad-sinan-pk-281b38296/" label="Muhammed sinan" />
+          </div>
+
+          <form className="space-y-4 text-left">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" placeholder="Name" className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white" />
+              <input type="email" placeholder="Email" className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white" />
+            </div>
+            <textarea rows="4" placeholder="Message" className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white"></textarea>
+            <button className="w-full py-4 bg-gradient-to-r from-cyan-600 to-violet-600 text-white font-bold rounded-lg hover:opacity-90 transition">
+              Send Message
+            </button>
+          </form>
+
+          <p className="text-slate-600 text-sm mt-12">© 2024 Muhammed Sinan. All rights reserved.</p>
+        </div>
+      </section>
+
     </div>
   );
-}
+};
+
+// --- COMPONENTS ---
+
+const SkillCard = ({ icon, title, skills }) => (
+  <div className="p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500/30 transition group">
+    <div className="flex items-center gap-4 mb-4">
+      <div className="p-3 bg-slate-800 rounded-lg group-hover:bg-slate-700 transition">{icon}</div>
+      <h4 className="text-xl font-semibold text-white">{title}</h4>
+    </div>
+    <div className="flex flex-wrap gap-2">
+      {skills.map((skill, index) => (
+        <span key={index} className="px-3 py-1 text-xs font-medium bg-slate-800 text-slate-300 rounded-full border border-slate-700">
+          {skill}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
+const ProjectCard = ({ title, desc, tags, color }) => (
+  <div className={`group relative p-6 bg-slate-900 border rounded-2xl hover:-translate-y-2 transition duration-300 ${color} border-slate-800`}>
+    <div className="h-40 bg-slate-800 rounded-lg mb-6 overflow-hidden relative">
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+      {/* Placeholder for Project Image */}
+      <div className="flex items-center justify-center h-full text-slate-600 font-mono">Project Preview</div>
+    </div>
+    <h4 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition">{title}</h4>
+    <p className="text-slate-400 text-sm mb-4 line-clamp-3">{desc}</p>
+    <div className="flex flex-wrap gap-2 mt-auto">
+      {tags.map((tag, i) => (
+        <span key={i} className="text-xs font-mono text-cyan-300">#{tag}</span>
+      ))}
+    </div>
+  </div>
+);
+
+const TimelineItem = ({ role, place, date, desc }) => (
+  <div className="relative">
+    <div className="absolute -left-[41px] top-1 w-5 h-5 bg-slate-950 border-4 border-cyan-500 rounded-full"></div>
+    <h4 className="text-xl font-bold text-white">{role}</h4>
+    <div className="flex justify-between items-center mb-2">
+      <span className="text-cyan-400 font-medium">{place}</span>
+      <span className="text-xs text-slate-500 border border-slate-800 px-2 py-1 rounded">{date}</span>
+    </div>
+    <p className="text-slate-400 text-sm max-w-lg">{desc}</p>
+  </div>
+);
+
+const SocialButton = ({ icon, link, label }) => (
+  <a href={link} className="flex items-center justify-center w-12 h-12 bg-slate-800 rounded-full text-white hover:bg-cyan-600 hover:scale-110 transition relative group">
+    {icon}
+    {label && (
+      <span className="absolute -bottom-8 text-xs bg-slate-800 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+        {label}
+      </span>
+    )}
+  </a>
+);
+
+export default Portfolio;
