@@ -157,13 +157,15 @@ const Portfolio = () => {
               desc="A dynamic website creation platform built at T4MK, enabling users to customize and launch websites effortlessly."
               tags={["Laravel", "MySQL", "HTML", "CSS", "JavaScript"]}
               color="border-blue-500/50"
+              img="/projects/snapsite.png"
             />
 
             <ProjectCard 
-              title="Dakhini Matrimony"
+              title="Dakhninikah Matrimony"
               desc="A full-featured matrimony platform with secure authentication, profile management, and match filtering."
               tags={["Laravel", "MySQL", "HTML", "CSS", "JavaScript"]}
               color="border-rose-500/50"
+              img="/projects/dakhni.png"
             />
 
             
@@ -179,6 +181,7 @@ const Portfolio = () => {
               desc="A self development platform focused on scaling digital learning experiences."
               tags={["html", "css", "js"]}
               color="border-violet-500/50"
+              img="/projects/gws.png"
             />
 
             <ProjectCard 
@@ -319,25 +322,35 @@ interface ProjectCardProps {
   desc: string;
   tags: string[];
   color: string;
+  img?: string;
 }
 
-const ProjectCard = ({ title, desc, tags, color }: ProjectCardProps) => (
-
+const ProjectCard = ({ title, desc, tags, color, img }: ProjectCardProps) => (
   <div className={`group relative p-6 bg-slate-900 border rounded-2xl hover:-translate-y-2 transition duration-300 ${color} border-slate-800`}>
+    
+    {/* Project Preview Image */}
     <div className="h-40 bg-slate-800 rounded-lg mb-6 overflow-hidden relative">
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
-      {/* Placeholder for Project Image */}
-      <div className="flex items-center justify-center h-full text-slate-600 font-mono">Project Preview</div>
+      {img ? (
+        <img src={img} className="w-full h-full object-cover" alt={title} />
+      ) : (
+        <div className="flex items-center justify-center h-full text-slate-600 font-mono">
+          Project Preview
+        </div>
+      )}
     </div>
+
     <h4 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition">{title}</h4>
     <p className="text-slate-400 text-sm mb-4 line-clamp-3">{desc}</p>
+
     <div className="flex flex-wrap gap-2 mt-auto">
       {tags.map((tag, i) => (
         <span key={i} className="text-xs font-mono text-cyan-300">#{tag}</span>
       ))}
     </div>
+
   </div>
 );
+
 
 
 
