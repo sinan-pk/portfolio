@@ -6,7 +6,7 @@ const Portfolio = () => {
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500 selection:text-white">
       
       {/* --- NAVIGATION --- */}
-      <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+      {/* <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
         <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold text-cyan-400 tracking-tighter">Sinan<span className="text-white">.</span></h1>
           <ul className="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
@@ -17,7 +17,7 @@ const Portfolio = () => {
             <li className="hover:text-cyan-400 cursor-pointer transition">Contact</li>
           </ul>
         </div>
-      </nav>
+      </nav> */}
 
       {/* --- HERO SECTION --- */}
       <section className="relative h-screen flex flex-col justify-center items-center text-center px-6 pt-16">
@@ -77,32 +77,71 @@ const Portfolio = () => {
             <SkillCard 
               icon={<Code className="text-cyan-400" />} 
               title="Frontend" 
-              skills={["HTML", "CSS", "JavaScript", "jQuery", "React.js", "Tailwind"]} 
+              skills={[
+                "HTML", 
+                "CSS", 
+                "JavaScript", 
+                "jQuery", 
+                "React.js", 
+                "Bootstrap",
+                "SASS",
+                "PWA"
+              ]} 
             />
+
             {/* Backend */}
             <SkillCard 
               icon={<Server className="text-violet-400" />} 
               title="Backend" 
-              skills={["Python", "Django", "REST APIs", "Node.js basics"]} 
+              skills={[
+                "Python", 
+                "Django", 
+                "Django Advanced",
+                "API Development"
+              ]} 
             />
+
             {/* IoT */}
             <SkillCard 
               icon={<Cpu className="text-yellow-400" />} 
               title="IoT & Embedded" 
-              skills={["ESP32", "Arduino", "BLE / Wi-Fi", "OTA Updates", "C++"]} 
+              skills={[
+                "ESP32", 
+                "Arduino", 
+                "C++", 
+                "BLE", 
+                "Wi-Fi", 
+                "OTA Updates"
+              ]} 
             />
+
             {/* Database */}
             <SkillCard 
               icon={<Database className="text-green-400" />} 
               title="Databases" 
-              skills={["SQL", "Supabase", "Prisma ORM"]} 
+              skills={[
+                "MySQL",
+                "SQL",
+                "Supabase",
+                "Prisma ORM"
+              ]} 
             />
+
             {/* Tools */}
             <SkillCard 
               icon={<Layers className="text-pink-400" />} 
               title="Tools & DevOps" 
-              skills={["Git & GitHub", "Postman", "VS Code", "DevOps Basics"]} 
+              skills={[
+                "Git", 
+                "GitHub",
+                "GitLab",
+                "Postman",
+                "VS Code",
+                "Website Hosting / DevOps Basics",
+                "React Native"
+              ]} 
             />
+
           </div>
         </div>
       </section>
@@ -112,6 +151,21 @@ const Portfolio = () => {
         <div className="max-w-6xl mx-auto">
           <h3 className="text-3xl font-bold text-white mb-12">Featured Projects</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <ProjectCard 
+              title="SnapSite"
+              desc="A dynamic website creation platform built at T4MK, enabling users to customize and launch websites effortlessly."
+              tags={["Laravel", "MySQL", "HTML", "CSS", "JavaScript"]}
+              color="border-blue-500/50"
+            />
+
+            <ProjectCard 
+              title="Dakhini Matrimony"
+              desc="A full-featured matrimony platform with secure authentication, profile management, and match filtering."
+              tags={["Laravel", "MySQL", "HTML", "CSS", "JavaScript"]}
+              color="border-rose-500/50"
+            />
+
             
             <ProjectCard 
               title="Ward Management System"
@@ -122,8 +176,8 @@ const Portfolio = () => {
 
             <ProjectCard 
               title="Grow With SANA"
-              desc="An educational platform focused on scaling digital learning experiences."
-              tags={["React", "Django", "PostgreSQL"]}
+              desc="A self development platform focused on scaling digital learning experiences."
+              tags={["html", "css", "js"]}
               color="border-violet-500/50"
             />
 
@@ -144,6 +198,13 @@ const Portfolio = () => {
           <h3 className="text-3xl font-bold text-white mb-12 text-center">Journey</h3>
           
           <div className="space-y-12 border-l-2 border-slate-800 pl-8 ml-4 md:ml-0">
+            {/* Early Learning */}
+            <TimelineItem 
+              role="Full Stack Development (Online Program)"
+              place="Steyp (Talrop)"
+              date="Plus One (Higher Secondary)"
+              desc="Started my tech journey early by learning HTML, CSS, JavaScript, Python, Django, React, and full-stack fundamentals through Steyp’s online program."
+            />
             
             {/* Experience */}
             <TimelineItem 
@@ -179,16 +240,44 @@ const Portfolio = () => {
             <SocialButton icon={<Linkedin />} link="https://www.linkedin.com/in/muhammad-sinan-pk-281b38296/" label="Muhammed sinan" />
           </div>
 
-          <form className="space-y-4 text-left">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <input type="text" placeholder="Name" className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white" />
-              <input type="email" placeholder="Email" className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white" />
-            </div>
-            <textarea rows="4" placeholder="Message" className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white"></textarea>
-            <button className="w-full py-4 bg-gradient-to-r from-cyan-600 to-violet-600 text-white font-bold rounded-lg hover:opacity-90 transition">
-              Send Message
-            </button>
-          </form>
+          <form 
+              action="https://formsubmit.co/sinannnpk@gmail.com" 
+              method="POST"
+              className="space-y-4 text-left"
+            >
+              <input type="hidden" name="_captcha" value="false" />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input 
+                  type="text" 
+                  name="name"
+                  placeholder="Name" 
+                  required
+                  className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white" 
+                />
+
+                <input 
+                  type="email" 
+                  name="email"
+                  placeholder="Email" 
+                  required
+                  className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white" 
+                />
+              </div>
+
+              <textarea 
+                name="message"
+                rows={4} 
+                placeholder="Message"
+                required
+                className="w-full bg-slate-900 border border-slate-800 p-4 rounded-lg focus:border-cyan-500 focus:outline-none text-white"
+              ></textarea>
+
+              <button className="w-full py-4 bg-gradient-to-r from-cyan-600 to-violet-600 text-white font-bold rounded-lg hover:opacity-90 transition">
+                Send Message
+              </button>
+            </form>
+
 
           <p className="text-slate-600 text-sm mt-12">© 2024 Muhammed Sinan. All rights reserved.</p>
         </div>
@@ -200,7 +289,14 @@ const Portfolio = () => {
 
 // --- COMPONENTS ---
 
-const SkillCard = ({ icon, title, skills }) => (
+interface SkillCardProps {
+  icon: React.ReactNode;
+  title: string;
+  skills: string[];
+}
+
+const SkillCard = ({ icon, title, skills }: SkillCardProps) => (
+
   <div className="p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500/30 transition group">
     <div className="flex items-center gap-4 mb-4">
       <div className="p-3 bg-slate-800 rounded-lg group-hover:bg-slate-700 transition">{icon}</div>
@@ -216,7 +312,17 @@ const SkillCard = ({ icon, title, skills }) => (
   </div>
 );
 
-const ProjectCard = ({ title, desc, tags, color }) => (
+
+
+interface ProjectCardProps {
+  title: string;
+  desc: string;
+  tags: string[];
+  color: string;
+}
+
+const ProjectCard = ({ title, desc, tags, color }: ProjectCardProps) => (
+
   <div className={`group relative p-6 bg-slate-900 border rounded-2xl hover:-translate-y-2 transition duration-300 ${color} border-slate-800`}>
     <div className="h-40 bg-slate-800 rounded-lg mb-6 overflow-hidden relative">
       <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
@@ -233,7 +339,17 @@ const ProjectCard = ({ title, desc, tags, color }) => (
   </div>
 );
 
-const TimelineItem = ({ role, place, date, desc }) => (
+
+
+interface TimelineItemProps {
+  role: string;
+  place: string;
+  date: string;
+  desc: string;
+}
+
+const TimelineItem = ({ role, place, date, desc }: TimelineItemProps) => (
+
   <div className="relative">
     <div className="absolute -left-[41px] top-1 w-5 h-5 bg-slate-950 border-4 border-cyan-500 rounded-full"></div>
     <h4 className="text-xl font-bold text-white">{role}</h4>
@@ -245,7 +361,14 @@ const TimelineItem = ({ role, place, date, desc }) => (
   </div>
 );
 
-const SocialButton = ({ icon, link, label }) => (
+interface SocialButtonProps {
+  icon: React.ReactNode;
+  link: string;
+  label: string;
+}
+
+
+const SocialButton = ({ icon, link, label }: SocialButtonProps) => (
   <a href={link} className="flex items-center justify-center w-12 h-12 bg-slate-800 rounded-full text-white hover:bg-cyan-600 hover:scale-110 transition relative group">
     {icon}
     {label && (
